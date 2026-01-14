@@ -1,0 +1,169 @@
+# Sample Product Documentation
+
+## Overview
+Our platform provides a comprehensive API for managing customer data, processing payments, and generating analytics reports.
+
+## Getting Started
+
+### Authentication
+All API requests require authentication using an API key. Include your API key in the Authorization header:
+
+```
+Authorization: Bearer YOUR_API_KEY
+```
+
+You can generate API keys from your dashboard at dashboard.example.com/api-keys
+
+### Base URL
+All API endpoints are relative to: https://api.example.com/v1
+
+## Rate Limits
+
+Different plans have different rate limits:
+
+- **Free Tier**: 100 requests per minute
+- **Pro Tier**: 1,000 requests per minute  
+- **Enterprise**: Custom rate limits (contact sales)
+
+When you exceed the rate limit, you'll receive a 429 status code.
+
+## Endpoints
+
+### Users
+
+#### GET /users
+Retrieve a list of users.
+
+Query parameters:
+- `page` (optional): Page number (default: 1)
+- `limit` (optional): Results per page (default: 20, max: 100)
+- `status` (optional): Filter by status ("active", "inactive", "pending")
+
+Response: Array of user objects
+
+#### POST /users
+Create a new user.
+
+Required fields:
+- `email`: Valid email address
+- `name`: Full name
+- `role`: One of "admin", "user", "guest"
+
+Optional fields:
+- `phone`: Phone number
+- `company`: Company name
+
+#### PUT /users/{id}
+Update an existing user.
+
+All fields are optional. Only provided fields will be updated.
+
+#### DELETE /users/{id}
+Delete a user. This is a soft delete - the user is marked as inactive but not removed from the database.
+
+### Payments
+
+#### POST /payments
+Process a payment.
+
+Required fields:
+- `amount`: Amount in cents (e.g., 1000 for $10.00)
+- `currency`: Three-letter currency code (USD, EUR, GBP)
+- `payment_method_id`: ID of the payment method
+
+Response: Payment object with status
+
+#### GET /payments/{id}
+Retrieve payment details.
+
+## Webhooks
+
+Configure webhooks to receive real-time notifications about events.
+
+Supported events:
+- `user.created`
+- `user.updated`
+- `payment.succeeded`
+- `payment.failed`
+
+Webhook payloads are signed using HMAC SHA256. Verify the signature using the `X-Signature` header.
+
+## Error Handling
+
+Standard HTTP status codes are used:
+
+- **200**: Success
+- **201**: Created
+- **400**: Bad Request (invalid parameters)
+- **401**: Unauthorized (invalid or missing API key)
+- **404**: Not Found
+- **429**: Rate Limit Exceeded
+- **500**: Internal Server Error
+
+Error responses include a JSON body with:
+```json
+{
+  "error": {
+    "message": "Description of the error",
+    "code": "ERROR_CODE",
+    "details": {}
+  }
+}
+```
+
+## Pricing
+
+- **Free**: $0/month
+  - 100 requests/minute
+  - 1,000 users
+  - Community support
+
+- **Pro**: $99/month
+  - 1,000 requests/minute
+  - Unlimited users
+  - Email support
+  - 99.9% uptime SLA
+
+- **Enterprise**: Custom pricing
+  - Custom rate limits
+  - Dedicated support
+  - 99.99% uptime SLA
+  - Custom integrations
+
+## Support
+
+- Email: support@example.com
+- Documentation: docs.example.com
+- Status page: status.example.com
+- Community forum: community.example.com
+
+Business hours: Monday-Friday, 9 AM - 6 PM EST
+
+## Data Retention
+
+- Free tier: 30 days
+- Pro tier: 1 year
+- Enterprise: Custom retention policies
+
+## Security
+
+- All API traffic uses TLS 1.2 or higher
+- API keys can be rotated at any time
+- IP whitelisting available for Enterprise plans
+- SOC 2 Type II certified
+- GDPR compliant
+
+## Changelog
+
+### Version 1.2.0 (2025-01-01)
+- Added support for bulk user operations
+- Improved error messages
+- Added webhook retry logic
+
+### Version 1.1.0 (2024-11-15)
+- Added payment refund endpoint
+- Improved rate limiting
+- Added user role management
+
+### Version 1.0.0 (2024-09-01)
+- Initial API release
